@@ -3,7 +3,7 @@
 
 #include <sstream>
 
-#include "matc/Config.h"
+#include "filament-matp/Config.h"
 
 namespace aw::filament::tools::memio {
 
@@ -33,7 +33,7 @@ private:
     void *mData;
 };
 
-class InMemoryOutput : public matc::Config::Output {
+class InMemoryOutput : public matp::Config::Output {
 public:
     explicit InMemoryOutput() {
     }
@@ -67,7 +67,7 @@ private:
     std::string mData;
 };
 
-class InMemoryInput : public matc::Config::Input {
+class InMemoryInput : public matp::Config::Input {
 public:
     explicit InMemoryInput(const char *name, const char *data, size_t size) : mData(data, size), mName(name) {
     }
@@ -98,7 +98,7 @@ private:
     std::string mName;
 };
 
-class InMemoryConfig : public matc::Config {
+class InMemoryConfig : public matp::Config {
 public:
     explicit InMemoryConfig(const char *name, const char *data, size_t size) {
         mInput = new InMemoryInput(name, data, size);
@@ -147,11 +147,11 @@ public:
         mVariantFilter = variantFilter;
     }
 
-    matc::Config::Output *getOutput() const noexcept override {
+    matp::Config::Output *getOutput() const noexcept override {
         return mOutput;
     }
 
-    matc::Config::Input *getInput() const noexcept override {
+    matp::Config::Input *getInput() const noexcept override {
         return mInput;
     }
 

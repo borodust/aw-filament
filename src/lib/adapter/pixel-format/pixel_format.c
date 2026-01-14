@@ -1,4 +1,5 @@
 #include "pixel_format.h"
+#include <string.h>
 
 int aw_filament_select_pixel_format(struct aw_filament_pixel_format *pf) {
     memset(pf, 0, sizeof(struct aw_filament_pixel_format));

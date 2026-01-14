@@ -55,4 +55,6 @@
                (:module :gltfio-includes :pathname "src/lib/filament/libs/gltfio/include/")
                (:module :image-includes :pathname "src/lib/filament/libs/image/include/")
                (:module :imageio-includes :pathname "src/lib/filament/libs/imageio/include/")
-               (:module :ktxreader-includes :pathname "src/lib/filament/libs/ktxreader/include/")))
+               (:module :ktxreader-includes :pathname "src/lib/filament/libs/ktxreader/include/")
+               (:module :matp-includes :pathname "src/lib/filament/libs/filament-matp/include/")
+               (:module :generate-prefilter-mipmap-includes :pathname "src/lib/filament/libs/generatePrefilterMipmap/include/")))

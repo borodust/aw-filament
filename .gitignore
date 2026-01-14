@@ -10,6 +10,7 @@
 
 # system dependent junk
 local/
+.local/
 
 **/*.so*
 **/*.dll*

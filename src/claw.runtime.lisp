@@ -27,6 +27,21 @@
                             "utils/EntityManager.h"
 
                             "math/mathfwd.h"
+                            "math/fast.h"
+                            "math/half.h"
+                            "math/mat2.h"
+                            "math/mat3.h"
+                            "math/mat4.h"
+                            "math/mathfwd.h"
+                            "math/norm.h"
+                            "math/quat.h"
+                            "math/scalar.h"
+                            "math/TMatHelpers.h"
+                            "math/TQuatHelpers.h"
+                            "math/TVecHelpers.h"
+                            "math/vec2.h"
+                            "math/vec3.h"
+                            "math/vec4.h"
 
                             ;; UI
                             "filagui/ImGuiHelper.h"
@@ -49,13 +64,14 @@
                              :runtime-utils-includes)
                   (:instantiate #'instantiate-some)
                   (:targets ((:and :x86-64 :linux) "x86_64-pc-linux-gnu")
-                            ((:and :aarch64 :android) "aarch64-linux-android")
-                            ((:and :x86-64 :windows) "x86_64-w64-mingw32"))
+                            ;; ((:and :aarch64 :android) "aarch64-linux-android")
+                            ;; ((:and :x86-64 :windows) "x86_64-w64-mingw32")
+                            )
                   (:persistent t
                    :bindings-path "bindings/runtime/"
                    :depends-on (:claw-utils))
                   (:language :c++)
-                  (:standard "c++17")
+                  (:standard "c++20")
                   (:include-definitions "^filament::"
                                         "^utils::Entity"
                                         "^FILAMENT_"
@@ -68,7 +84,7 @@
                                         "^ktxreader::"
 
                                         "^aw::filament::runtime::util")
-                  (:exclude-definitions "^utils::bitset.*"
+                  (:exclude-definitions "^utils::FixedCapacityVector.*"
                                         "::StringLiteral"
                                         "AssetLoader::getNodeManager"
                                         "::includeCallback"
@@ -77,14 +93,7 @@
                                         "::fp32"
                                         "fp.*::bits$"
                                         "::_"
-                                        "^std::basic_string"
-                                        "__"
-
-                                        ;; TODO: i don't know why those friends
-                                        ;; are not welcome, smth to do
-                                        ;; with crazy namespacing
-                                        "filament::math::details::length2"
-                                        "filament::math::details::norm2"))
+                                        "std::nullptr_t"))
   :in-package :%filament
   :trim-enum-prefix t
   :recognize-bitfields t
